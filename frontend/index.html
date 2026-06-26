@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI PDF Chatbot</title>
+
+  <!-- Inter — clean neutral UI typeface -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ============================================================
+         SIDEBAR
+         ============================================================ -->
+    <aside class="sidebar">
+
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-mark">◆</span>
+          <span class="brand-name">AI PDF Chatbot</span>
+        </div>
+      </div>
+
+      <!-- Upload zone lives in the sidebar so it's always reachable -->
+      <div class="sidebar-section">
+        <div class="sidebar-label">Documents</div>
+
+        <label id="dropzone" class="dropzone">
+          <input
+            type="file"
+            id="pdfInput"
+            accept="application/pdf"
+            multiple
+            hidden
+          />
+          <svg class="dropzone-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v12m0-12 4 4m-4-4-4 4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="dropzone-text">
+            <strong>Drop PDFs here</strong>
+            <small>or click to browse</small>
+          </span>
+        </label>
+
+        <!-- Per-file upload progress / pills render here -->
+        <div id="fileList" class="file-list"></div>
+      </div>
+
+      <div class="sidebar-section sidebar-section--grow">
+        <div class="sidebar-label">Status</div>
+        <div class="status-row" id="statusRow">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">No documents loaded</span>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button id="resetBtn" class="btn-ghost" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v5h5" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reset session
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- ============================================================
+         MAIN CHAT AREA
+         ============================================================ -->
+    <main class="chat-main">
+
+      <header class="chat-topbar">
+        <div class="chat-topbar-title">Chat</div>
+        <div class="chat-topbar-sub" id="topbarSub">Ask anything about your uploaded PDFs</div>
+      </header>
+
+      <div class="chat-scroll" id="chatScroll">
+        <div class="chat-inner" id="chatInner">
+
+          <!-- Empty state, removed once first message is sent -->
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                  stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2>Upload a PDF to get started</h2>
+            <p>Drag a PDF anywhere in this window, or use the sidebar to browse.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Full-area drag overlay, shown only while a file is being dragged over the chat -->
+      <div class="chat-drop-overlay" id="chatDropOverlay">
+        <div class="chat-drop-overlay-inner">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v12m0-12 4 4m-4-4-4 4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Drop your PDF to upload</span>
+        </div>
+      </div>
+
+      <!-- Floating composer bar -->
+      <div class="composer-wrap">
+        <form id="chatForm" class="composer" autocomplete="off">
+          <input
+            type="text"
+            id="questionInput"
+            class="composer-input"
+            placeholder="Ask your PDF AI"
+            autocomplete="off"
+          />
+          <button type="submit" id="sendBtn" class="composer-send" aria-label="Send message">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+        <div class="composer-hint">Press Enter to send</div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
